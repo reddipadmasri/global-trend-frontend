@@ -1,10 +1,16 @@
+// Get DOM elements
 const taskForm = document.getElementById("taskForm");
 const taskList = document.getElementById("taskList");
 const taskIdInput = document.getElementById("taskId");
 const submitBtn = document.getElementById("submitBtn");
 const formTitle = document.getElementById("formTitle");
-const API_URL = "https://global-trend-backend.onrender.com/api/tasks";
 
+// These were missing in your previous code
+const titleInput = document.getElementById("title");
+const descriptionInput = document.getElementById("description");
+const statusInput = document.getElementById("status");
+
+const API_URL = "https://global-trend-backend.onrender.com/api/tasks";
 
 let tasks = [];
 
@@ -25,9 +31,9 @@ taskForm.addEventListener("submit", async function (e) {
   e.preventDefault();
 
   const task = {
-    title: title.value,
-    description: description.value,
-    status: status.value
+    title: titleInput.value,
+    description: descriptionInput.value,
+    status: statusInput.value
   };
 
   try {
@@ -54,6 +60,20 @@ taskForm.addEventListener("submit", async function (e) {
   }
 });
 
+// Map task status to CSS class
+function getBadgeClass(status) {
+  switch (status) {
+    case "Pending":
+      return "badge-pending";
+    case "In Progress":
+      return "badge-progress";
+    case "Completed":
+      return "badge-completed";
+    default:
+      return "badge-pending";
+  }
+}
+
 // Render tasks dynamically
 function renderTasks() {
   taskList.innerHTML = "";
@@ -65,7 +85,7 @@ function renderTasks() {
     div.innerHTML = `
       <div class="task-header">
         <h4>${task.title}</h4>
-        <span class="badge badge-${task.status.replace(" ", "-")}">
+        <span class="badge ${getBadgeClass(task.status)}">
           ${task.status}
         </span>
       </div>
@@ -83,9 +103,9 @@ function renderTasks() {
 // Edit task
 function editTask(id) {
   const task = tasks.find(t => t._id === id);
-  title.value = task.title;
-  description.value = task.description;
-  status.value = task.status;
+  titleInput.value = task.title;
+  descriptionInput.value = task.description;
+  statusInput.value = task.status;
   taskIdInput.value = task._id;
   submitBtn.innerText = "Update Task";
   formTitle.innerText = "Edit Task";
