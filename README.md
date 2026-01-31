@@ -16,7 +16,7 @@ It is built with **HTML, CSS, and JavaScript** and connects to the **backend API
 
 ## Live Demo
 - Frontend (Netlify): https://697da2587a017ce319fb4178--dulcet-bonbon-568092.netlify.app/  
-- Backend (Render): https://<your-backend-url>.onrender.com/api/tasks
+- Backend (Render): https://global-trend-backend.onrender.com/api/tasks
 
 ---
 
@@ -25,5 +25,5 @@ It is built with **HTML, CSS, and JavaScript** and connects to the **backend API
 2. Ensure the API URL in `script.js` points to the backend:
 
 ```js
-const API_URL = "https://<your-backend-url>.onrender.com/api/tasks";
+const API_URL = "https://global-trend-backend.onrender.com/api/tasks";
  
