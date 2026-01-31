@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GLOBAL TREND - Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">GLOBAL TREND</div>
+    <ul class="nav-links">
+      <li><a class="active">Dashboard</a></li>
+      <li><a>Tasks</a></li>
+      <li><a>About</a></li>
+    </ul>
+    <div class="user-profile">
+      <img src="https://i.pravatar.cc/40?img=12">
+    </div>
+  </div>
+</nav>
+
+<main class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Task Management Dashboard</h1>
+    <p>Organize, track, and manage your tasks efficiently.</p>
+  </header>
+
+  <div class="content-layout">
+    <!-- FORM -->
+    <aside class="form-section">
+      <div class="card">
+        <h3 id="formTitle">Add New Task</h3>
+        <form id="taskForm">
+          <input type="hidden" id="taskId">
+
+          <div class="form-group">
+            <label>Task Title</label>
+            <input type="text" id="title" required>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="description" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Status</label>
+            <select id="status">
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">
+            Add Task
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- TASK LIST -->
+    <section class="task-list-section">
+      <h3>Task List</h3>
+      <div id="taskList"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  © 2026 GLOBAL TREND – Full Stack Internship Assignment
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
